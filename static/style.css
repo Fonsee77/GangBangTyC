@@ -1,0 +1,593 @@
+/* ============================================================
+   style.css — Simulación de Reforestación
+   Paleta: verde bosque + azul profundo, fondo oscuro
+   Fuente: Nunito (UI) + JetBrains Mono (números)
+   ============================================================ */
+
+/* ---- Variables ---- */
+:root {
+    --bg-pagina:      #0f1923;
+    --bg-seccion:     #162130;
+    --bg-tarjeta:     #1c2d3f;
+    --bg-tabla-head:  #1a3a4a;
+    --bg-tabla-fila:  #1c2d3f;
+    --bg-tabla-alt:   #162130;
+
+    --verde-vivo:     #3ddc84;
+    --verde-suave:    #2ab36a;
+    --azul-vivo:      #4fc3f7;
+    --azul-medio:     #1e88e5;
+    --azul-oscuro:    #0d47a1;
+
+    --texto-blanco:   #e8f4f8;
+    --texto-gris:     #8eafc0;
+    --texto-claro:    #b0ccd8;
+
+    --borde:          #2a4a60;
+    --borde-activo:   #4fc3f7;
+
+    --plantula-badge: #3ddc84;
+    --sombra:         0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-pagina);
+    color: var(--texto-blanco);
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+/* ============================================================
+   ENCABEZADO
+   ============================================================ */
+.encabezado {
+    background: linear-gradient(135deg, #0d2137 0%, #0a3d2e 100%);
+    border-bottom: 2px solid var(--verde-vivo);
+    padding: 22px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo sutil en el header */
+.encabezado::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(61,220,132,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.encabezado-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+}
+
+.logo-arbol {
+    font-size: 2rem;
+    animation: mecerse 4s ease-in-out infinite;
+}
+
+@keyframes mecerse {
+    0%, 100% { transform: rotate(0deg); }
+    30%       { transform: rotate(-6deg); }
+    70%       { transform: rotate(6deg); }
+}
+
+.encabezado h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--texto-blanco);
+    letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+.main-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* ============================================================
+   SECCIÓN: MODO (radio buttons)
+   ============================================================ */
+.seccion-modo {
+    background: var(--bg-seccion);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.label-modo {
+    color: var(--texto-claro);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-right: 4px;
+}
+
+/* Radio personalizado */
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: var(--texto-claro);
+    transition: color 0.2s;
+}
+
+.radio-label:hover {
+    color: var(--verde-vivo);
+}
+
+.radio-label input[type="radio"] {
+    display: none; /* ocultamos el radio nativo */
+}
+
+.radio-custom {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--texto-gris);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+    flex-shrink: 0;
+}
+
+.radio-custom::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--verde-vivo);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+/* Cuando el radio está seleccionado */
+.radio-label input[type="radio"]:checked + .radio-custom {
+    border-color: var(--verde-vivo);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+    opacity: 1;
+}
+
+.radio-label input[type="radio"]:checked ~ * {
+    /* texto del label activo */
+}
+
+/* Para colorear el texto del label activo usamos JS */
+.radio-label.activo {
+    color: var(--verde-vivo);
+    font-weight: 700;
+}
+
+/* ============================================================
+   SECCIÓN: FORMULARIO DATOS PROPIOS
+   ============================================================ */
+.seccion-formulario {
+    background: var(--bg-seccion);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 28px 32px;
+}
+
+.titulo-formulario {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--azul-vivo);
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.subtitulo-form {
+    font-weight: 400;
+    color: var(--texto-gris);
+}
+
+.formulario-campos {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.campo-fila {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.campo-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto-claro);
+}
+
+.campo-texto {
+    padding: 9px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--bg-tarjeta);
+    color: var(--texto-blanco);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-texto::placeholder {
+    color: var(--texto-gris);
+    font-style: italic;
+}
+
+.campo-texto:focus {
+    outline: none;
+    border-color: var(--azul-vivo);
+    box-shadow: 0 0 0 3px rgba(79,195,247,0.15);
+}
+
+.campo-texto.error-input {
+    border-color: #ef5350;
+    background: #1f1212;
+}
+
+.campo-error {
+    font-size: 0.75rem;
+    color: #ef9a9a;
+    min-height: 14px;
+}
+
+.btn-registrar {
+    margin-top: 8px;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+}
+
+.btn-registrar:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   SECCIÓN: TABLA DE DATOS
+   ============================================================ */
+.seccion-tabla {
+    background: var(--bg-seccion);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+
+.titulo-tabla {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde-vivo);
+    margin-bottom: 14px;
+}
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+}
+
+.tabla-datos thead th {
+    background: var(--bg-tabla-head);
+    color: var(--azul-vivo);
+    padding: 11px 16px;
+    text-align: center;
+    font-weight: 700;
+    border: 1px solid var(--borde);
+    white-space: nowrap;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.83rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tabla-datos tbody tr {
+    transition: background 0.15s;
+}
+
+.tabla-datos tbody tr:nth-child(odd) {
+    background: var(--bg-tabla-fila);
+}
+
+.tabla-datos tbody tr:nth-child(even) {
+    background: var(--bg-tabla-alt);
+}
+
+.tabla-datos tbody tr:hover {
+    background: rgba(79,195,247,0.08);
+}
+
+.tabla-datos tbody td {
+    padding: 10px 16px;
+    text-align: center;
+    border: 1px solid var(--borde);
+    color: var(--texto-blanco);
+}
+
+/* Última columna (plántulas) en verde */
+.tabla-datos tbody td:last-child {
+    color: var(--verde-vivo);
+    font-weight: 700;
+}
+
+/* ============================================================
+   SECCIÓN: CONTROL DE TIRADAS
+   ============================================================ */
+.seccion-tiradas {
+    display: flex;
+    justify-content: center;
+}
+
+.tiradas-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-num-tiradas {
+    width: 80px;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--bg-tarjeta);
+    color: var(--texto-blanco);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.input-num-tiradas:focus {
+    outline: none;
+    border-color: var(--verde-vivo);
+}
+
+.btn-tirada {
+    padding: 11px 26px;
+    background: var(--bg-tarjeta);
+    color: var(--texto-blanco);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-tirada:hover {
+    background: var(--azul-oscuro);
+    border-color: var(--azul-vivo);
+    transform: translateY(-2px);
+}
+
+.btn-tirada:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   SECCIÓN: TARJETAS DE RESULTADOS
+   ============================================================ */
+.seccion-resultados {
+    /* scroll horizontal si hay muchas tiradas */
+}
+
+.resultados-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Cada tarjeta de tirada */
+.tarjeta-tirada {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 320px;
+    animation: entrarTarjeta 0.35s ease-out both;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Borde superior de acento verde */
+.tarjeta-tirada::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde-vivo), var(--azul-vivo));
+}
+
+@keyframes entrarTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta-titulo {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--verde-vivo);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.tarjeta-lineas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarjeta-linea {
+    font-size: 0.82rem;
+    color: var(--texto-claro);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.4;
+}
+
+/* El badge de plántulas finales */
+.plantula-badge {
+    display: inline-block;
+    background: var(--plantula-badge);
+    color: #0a1a0f;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    margin-left: 4px;
+}
+
+/* ============================================================
+   SECCIÓN: ESTADÍSTICAS
+   ============================================================ */
+.seccion-estadisticas {
+    /* nada especial */
+}
+
+.estadisticas-caja {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 20px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    animation: aparecer 0.3s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Borde azul superior */
+.estadisticas-caja::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul-vivo), var(--verde-vivo));
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.estadistica-linea {
+    color: var(--texto-claro);
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(79,195,247,0.15);
+}
+
+.estadistica-linea:last-child {
+    border-bottom: none;
+}
+
+.estadistica-valor {
+    color: var(--azul-vivo);
+    font-weight: 600;
+}
+
+/* ============================================================
+   TOAST (notificación flotante)
+   ============================================================ */
+.toast {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--verde-vivo);
+    color: var(--texto-blanco);
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateX(16px);
+    transition: opacity 0.28s, transform 0.28s;
+    pointer-events: none;
+    max-width: 280px;
+}
+
+.toast.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.error {
+    border-color: #ef5350;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+    .encabezado h1 {
+        font-size: 1.1rem;
+    }
+
+    .seccion-formulario {
+        padding: 20px 16px;
+    }
+
+    .resultados-grid {
+        flex-direction: column;
+    }
+
+    .tarjeta-tirada {
+        max-width: 100%;
+    }
+}
